@@ -33,6 +33,9 @@ fs_init2() {
 given fs_init ():() then calls fs_init3:[1]
 given fs_init ():() then calls fs_seed:[1]
 
+// fs_cwd: The working directory. It is a one-cell list rather than a number because an
+// exported scalar may only be assigned by the function that declared it, and
+// `cd` is not that function.
 fs_init3() {
   export int[] fs_cwd = [];
   fs_seed();
