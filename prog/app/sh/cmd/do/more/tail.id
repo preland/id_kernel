@@ -12,7 +12,7 @@ sh_do5(string name, string t) {
 
 sh_do6(string name, string t) {
   if(name == "clear") {
-    sh_clear();
+    con_blank();
   } else if(name == "uname") {
     sh_uname();
   } else {

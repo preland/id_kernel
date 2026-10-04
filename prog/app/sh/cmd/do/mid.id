@@ -11,11 +11,14 @@ sh_do2(string name, string t) {
   }
 } return void;
 
+// `echo` is con_line itself: the argument text arrives with its leading spaces
+// already gone and its internal ones intact, which is as much quoting as this
+// shell has.
 sh_do3(string name, string t) {
   if(name == "cat") {
     sh_cat(t);
   } else if(name == "echo") {
-    sh_echo(t);
+    con_line(t);
   } else {
     sh_do4(name, t);
   }

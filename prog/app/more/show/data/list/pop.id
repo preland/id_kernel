@@ -11,10 +11,10 @@ pop_line(int v, int[] xs) {
 (6, [1, 99, 3, 4, 5]):() then prints:("list: pop=6 len=5\n")
 (0, []):() then prints:("list: pop=0 len=0\n")
 
-// len_v is read before the pop so the printed count is the list's size at
+// list_size is read before the pop so the printed count is the list's size at
 // the point list_line measured it, not the size after pop shrinks it.
-list_tail(int[] xs, int len_v) {
-  print("list: len=" + len_v + " [0]=" + xs[0] + " [1]=" + xs[1] + " [5]=" + xs[5]);
+list_tail(int[] xs, int list_size) {
+  print("list: len=" + list_size + " [0]=" + xs[0] + " [1]=" + xs[1] + " [5]=" + xs[5]);
   int popped = pop(xs);
   pop_line(popped, xs);
 } return void;

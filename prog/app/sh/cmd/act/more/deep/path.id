@@ -22,11 +22,3 @@ sh_cat(string t) {
 } return void;
 given fs_init given boot_gfx ("README"):() then prints:("a shell and an in-memory filesystem, both written in id, on a kernel with no libc under it\n")
 given fs_init given boot_gfx ("nosuch"):() then prints:("cat: no such file: nosuch\n")
-
-// `echo`. The argument text arrives with its leading spaces already gone and
-// its internal ones intact, which is as much quoting as this shell has.
-sh_echo(string t) {
-  con_line(t);
-} return void;
-given boot_gfx ("hello"):() then prints:("hello\n")
-given boot_gfx ("world"):() then prints:("world\n")

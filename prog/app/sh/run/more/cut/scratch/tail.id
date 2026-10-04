@@ -11,9 +11,9 @@ sh_tail(string s, int at) {
 
 // The pack-and-read-back half of sh_str, cut out here because sh_str already
 // spent its own budget getting the length and the address named.
-sh_str_tail(int[] xs, word p, int len_v) {
+sh_str_tail(int[] xs, word p, int str_len) {
   sh_pack(xs, p);
-  string ret_s = str_of_mem(p, len_v);
+  string ret_s = str_of_mem(p, str_len);
 } return string ret_s;
 given sh_buf_init ([72, 105], (import sh_buf), 2):("Hi")
 given sh_buf_init ([79, 75], (import sh_buf), 2):("OK")

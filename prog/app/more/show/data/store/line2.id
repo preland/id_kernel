@@ -2,8 +2,8 @@
 // that neither exceeds the action limit -- store_report1 chains straight
 // into store_line2 because store_line already spent its own budget getting
 // the first pair of reads named.
-store_report1(word a, word peek64_v, word peek32_v) {
-  print("store: 64=" + peek64_v + " 32=" + peek32_v);
+store_report1(word a, word peek_q64, word peek_q32) {
+  print("store: 64=" + peek_q64 + " 32=" + peek_q32);
   store_line2(a);
 } return void;
 given show_store_fixture ((import store_a), 111, 222):() then prints:("store: 64=111 32=222\nstore: 16=51966 8=90\n")

@@ -1,8 +1,8 @@
 // The text half of `write` is cut out here rather than in sh_write, which
 // already spent its own budget getting the name half named.
-sh_write_body(string t, int at, string cut_v) {
+sh_write_body(string t, int at, string write_name) {
   string cut_v2 = sh_tail(t, at);
-  fs_put(cut_v, cut_v2);
+  fs_put(write_name, cut_v2);
 } return void;
 given fs_init given boot_gfx ("note.txt hello world", 8, "note.txt"):() then calls fs_put:("note.txt", "hello world")
 given fs_init given boot_gfx ("a.txt hi", 5, "a.txt"):() then calls fs_put:("a.txt", "hi")

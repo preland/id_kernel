@@ -9,9 +9,9 @@ show_str2_cmp(string s) {
 ("n=42"):() then prints:("cmp: 101\n")
 ("n=43"):() then prints:("cmp: 011\n")
 
-show_str2_cmp2(string eqs_v, string eqs_v2) {
+show_str2_cmp2(string cmp_n42, string cmp_n43) {
   string eqs_v3 = eqs("", "");
-  print("cmp: " + eqs_v + eqs_v2 + eqs_v3);
+  print("cmp: " + cmp_n42 + cmp_n43 + eqs_v3);
 } return void;
 ("1", "0"):() then prints:("cmp: 101\n")
 ("0", "0"):() then prints:("cmp: 001\n")
