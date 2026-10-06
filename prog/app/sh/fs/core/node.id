@@ -21,14 +21,3 @@ fs_new2(int up, int dir, string t) {
 } return void;
 given fs_init (0, 1, "x"):() then fs_up_last:(0)
 given fs_init (2, 0, "y"):() then fs_up_last:(2)
-
-// A write through a `string[]` somebody else owns. `(import xs)[i] = v` is
-// rejected at compile time (docs/SPEC.md 5) and there is no `idstd` in a
-// freestanding build to borrow `sset` from, so the kernel carries its own --
-// beside `lset` for `int[]` and `wset` for `word[]`, which are the same
-// function at the other two widths and cannot be written once.
-sset(string[] rows, int i, string s) {
-  rows[i] = s;
-} return void;
-(["a", "b", "c"], 1, "X"):(["a", "X", "c"])
-(["p", "q"], 0, "Z"):(["Z", "q"])
