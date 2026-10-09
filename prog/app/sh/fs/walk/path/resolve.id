@@ -22,14 +22,14 @@ given fs_init ("/doc"):(3)
 fs_rel(int at, string s, int i) {
   while(i < len(s) && at >= 0) {
     at = fs_step(at, s, i);
-    i = fs_end(s, i) + 1;
+    i = run_end(s, i, 47) + 1;
   }
 } return int at;
 given fs_init (0, "bin", 0):(2)
 given fs_init (2, "hello", 0):(4)
 
 fs_step(int at, string s, int i) {
-  int fs_end_v = fs_end(s, i);
+  int fs_end_v = run_end(s, i, 47);
   string name = cut(s, i, fs_end_v);
   int got = fs_step_seg(at, name);
 } return int got;

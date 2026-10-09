@@ -18,14 +18,14 @@ gfx_paint(word w) {
   }
 } return void;
 given boot_gfx (0):() then calls gfx_bands:[0] then calls gfx_diag:[0] then calls gfx_check:[0]
-given gfx_buf_setup (5):() then calls gfx_bands:(5) then calls gfx_diag:(5) then calls gfx_check:(5)
+given fb_test_setup(1228800, 640, 480) (5):() then calls gfx_bands:(5) then calls gfx_diag:(5) then calls gfx_check:(5)
 
 gfx_bands(word w) {
   word y = 0;
-  while(y < fb_h()) {
+  while(y < (import fb_st)[(import fb_h)]) {
     gfx_row(w, y);
     y = y + 1;
   }
 } return void;
 given boot_gfx (5):() then calls gfx_row:[0]
-given gfx_buf_setup (5):() then calls gfx_row:[480]
+given fb_test_setup(1228800, 640, 480) (5):() then calls gfx_row:[480]

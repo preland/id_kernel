@@ -3,12 +3,12 @@
 // here rather than a fourth band.
 gfx_diag(word w) {
   word x = 0;
-  while(x < w && x < fb_h()) {
+  while(x < w && x < (import fb_st)[(import fb_h)]) {
     gfx_dot(x);
     x = x + 1;
   }
 } return void;
-given gfx_buf_setup (3):() then calls gfx_dot:(0) then calls gfx_dot:(1) then calls gfx_dot:(2)
+given fb_test_setup(1228800, 640, 480) (3):() then calls gfx_dot:(0) then calls gfx_dot:(1) then calls gfx_dot:(2)
 given boot_gfx (5):() then calls gfx_dot:[0]
 
 gfx_dot(word x) {

@@ -16,7 +16,7 @@
 // after the spaces that follow it. Splitting arguments any further is left to
 // the commands that take more than one, because only `write` does.
 sh_exec(string s) {
-  int at = sp_at(s, 0);
+  int at = run_end(s, 0, 32);
   string cut_v = cut(s, 0, at);
   sh_exec_body(s, at, cut_v);
 } return void;

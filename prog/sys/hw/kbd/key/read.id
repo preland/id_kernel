@@ -1,7 +1,7 @@
 // One character from the keyboard, or -1. Releases and modifiers change state
 // and produce nothing; everything else is a table lookup.
 kb_poll() {
-  int sc = kb_scan();
+  int sc = poll_byte(0x64, 0x60);
   int ch = 0 - 1;
   ch = kb_step(sc);
 } return int ch;

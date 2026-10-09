@@ -4,19 +4,19 @@ con_nl() {
   con_nl_row();
 } return void;
 given boot_gfx ():() then calls con_nl_row:[1]
-given con_wrap_test_setup ():() then calls con_nl_row:[1]
+given con_st_test(0, 80) ():() then calls con_nl_row:[1]
 
 // Past the last row, the picture moves up by one line and the bottom is
 // cleared. The cursor stays on the last row, which is what makes the console
 // scroll rather than run off the screen.
 con_roll() {
-  if(con_at(1) >= 30) {
+  if((import con_st)[1] >= 30) {
     wset((import con_st), 1, 29);
     con_scroll();
   }
 } return void;
 given boot_gfx ():() then calls con_scroll:[0]
-given con_roll_test_setup ():() then calls con_scroll:[1]
+given con_st_test(1, 30) ():() then calls con_scroll:[1]
 
 con_str(string s) {
   int i = 0;

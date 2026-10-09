@@ -1,23 +1,14 @@
 
-fb_w() {
-  word ret_w = (import fb_st)[1];
-} return word ret_w;
-given boot_gfx ():(0)
-given fb_test_setup ():(8)
-
-fb_h() {
-  word ret_w = (import fb_st)[2];
-} return word ret_w;
-given boot_gfx ():(0)
-given fb_test_setup ():(20)
-
 // A framebuffer the tests can safely draw into: real memory from alloc()
-// rather than the hardware VBE never answers in a hosted case, sized tall
-// enough (20 rows) that con_scroll's 16-row copy has somewhere to land.
-fb_test_setup() {
+// rather than the hardware VBE never answers in a hosted case, of the given
+// size, so that a con_scroll's 16-row copy has somewhere to land (the tests
+// use 8 by 20, and 640 by 480 for the gfx checks).
+fb_test_setup(word bytes, word w, word h) {
   boot_gfx();
-  word base = alloc(4096);
-  fb_note(base, 8, 20);
+  word base = alloc(bytes);
+  fb_note(base, w, h);
 } return void;
-():() then fb_w:(8)
-():() then fb_h:(20)
+(4096, 8, 20):() then (import fb_st)[1]:(8)
+(4096, 8, 20):() then (import fb_st)[2]:(20)
+(1228800, 640, 480):() then (import fb_st)[1]:(640)
+(1228800, 640, 480):() then (import fb_st)[2]:(480)

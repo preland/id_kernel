@@ -16,6 +16,10 @@ fs_make(string t, int dir) {
 } return void;
 given fs_init ("newdir", 1):() then calls fs_new:(0, 1, "newdir", "")
 given fs_init given boot_gfx ("nosuch/x", 1):() then prints:("no such directory: nosuch/x\n")
+given fs_init given boot_gfx ("newdir", 1):() then calls fs_new:(0, 1, "newdir", "")
+given fs_init given boot_gfx ("sub2", 1):() then calls fs_new:(0, 1, "sub2", "")
+given fs_init given boot_gfx ("f1", 0):() then calls fs_new:(0, 0, "f1", "")
+given fs_init given boot_gfx ("f2", 0):() then calls fs_new:(0, 0, "f2", "")
 
 // The same, for a file that is being written to before it exists, so that
 // `write` does not need a `touch` in front of it.

@@ -26,7 +26,7 @@ fb_init() {
 fb_open(word w, word h) {
   int ok = vbe_ok();
   fb_start(ok, w, h);
-  word ret_w = fb_w();
+  word ret_w = (import fb_st)[(import fb_w)];
 } return word ret_w;
 
 fb_start(int ok, word w, word h) {

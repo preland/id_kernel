@@ -10,15 +10,15 @@ fb_start_note(word w, word h) {
 // zeroed by that setup, so a case can tell "still zero" from "fb_px wrote
 // here" without knowing alloc's address.
 fb_peek0() {
-  word ret_w = peek32(fb_base());
+  word ret_w = peek32((import fb_st)[(import fb_base)]);
 } return word ret_w;
-given fb_test_setup ():(0)
+given fb_test_setup(4096, 8, 20) ():(0)
 given fb_test_mark ():(0x11223344)
 
 // fb_test_setup plus one known write, so fb_peek0 has something other than
 // zero to find.
 fb_test_mark() {
-  fb_test_setup();
+  fb_test_setup(4096, 8, 20);
   fb_px(0, 0, 0x11223344);
 } return void;
 ():() then fb_peek0:(0x11223344)

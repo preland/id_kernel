@@ -10,12 +10,15 @@ con_draw_put(int ch, word put_col, word put_row) {
 given boot_gfx (65, 0, 0):() then calls font_put:(65, 0, 0, 0x00d0d0d0, 0x00101018) then calls con_wrap:[1]
 given boot_gfx (66, 3, 2):() then calls font_put:(66, 24, 32, 0x00d0d0d0, 0x00101018) then calls con_wrap:[1]
 
-// con_wrap's column-wrap boundary (>=80), which nothing else in a hosted
-// case reaches on its own since only con_draw_put advances the column and
-// it takes an argument, so it cannot be a 'given'.
-con_wrap_test_setup() {
+// A console state the tests can set one word of before a call: con_roll's row
+// boundary (row 1 at 30) and con_wrap's column boundary (column 0 at 80) are
+// reached no other way, since only con_nl_row and con_draw_put move the cursor,
+// and neither can be a 'given'.
+con_st_test(int slot, word val) {
   boot_gfx();
-  wset((import con_st), 0, 80);
+  wset((import con_st), slot, val);
 } return void;
-():() then prints:("")
-():() then eprints:("")
+(1, 30):() then prints:("")
+(1, 30):() then eprints:("")
+(0, 80):() then prints:("")
+(0, 80):() then eprints:("")

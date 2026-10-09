@@ -38,3 +38,9 @@ string kb_high = "001b21402324255e262a28295f2b080951574552545955494f507b7d0a0041
 // index is a scan -- which costs nothing here, because this runs once and the
 // machine is already stopping.
 string trap_names = "divide by zero|debug|non-maskable interrupt|breakpoint|overflow|bound range exceeded|invalid opcode|device not available|double fault|coprocessor overrun|invalid TSS|segment not present|stack-segment fault|general protection fault|page fault|reserved|x87 floating-point error|alignment check|machine check|SIMD floating-point error|virtualisation exception|control protection exception|reserved|reserved|reserved|reserved|reserved|hypervisor injection|VMM communication|security exception|reserved|reserved";
+
+// The slots of the framebuffer header (fb_st, draw/fb/open.id): the base
+// address, the width and the height.
+int fb_base = 0;
+int fb_w = 1;
+int fb_h = 2;

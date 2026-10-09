@@ -7,7 +7,7 @@
 // loses its tail rather than backing up onto the row above, which is the one
 // place this is visibly not a terminal.
 sh_erase() {
-  word x = con_at(0);
+  word x = (import con_st)[0];
   if(x > 0) {
     sh_wipe(x);
   }

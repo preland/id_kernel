@@ -1,19 +1,9 @@
 // The row advance half of con_nl, cut out here because con_nl already spent
 // its own budget zeroing the column.
 con_nl_row() {
-  word con_at_v = con_at(1);
+  word con_at_v = (import con_st)[1];
   wset((import con_st), 1, con_at_v + 1);
   con_roll();
 } return void;
 given boot_gfx ():() then calls con_roll:[1]
-given con_roll_test_setup ():() then calls con_roll:[1]
-
-// con_roll's scroll boundary (row >= 30), which nothing but con_nl_row
-// itself reaches with no argument, and con_nl_row can only step the row by
-// one per call.
-con_roll_test_setup() {
-  boot_gfx();
-  wset((import con_st), 1, 30);
-} return void;
-():() then prints:("")
-():() then eprints:("")
+given con_st_test(1, 30) ():() then calls con_roll:[1]

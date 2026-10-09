@@ -1,7 +1,7 @@
 // The name at `at` runs to the next bar, cut out here because trap_name
 // already spent its own budget finding where it starts.
 trap_name_cut(string trap_name_table, int at) {
-  int bar_at_v = bar_at(trap_name_table, at);
+  int bar_at_v = run_end(trap_name_table, at, 124);
   string ret_s = cut(trap_name_table, at, bar_at_v);
 } return string ret_s;
 ("ab|cd", 0):("ab")

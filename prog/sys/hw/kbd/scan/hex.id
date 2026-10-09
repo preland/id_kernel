@@ -10,14 +10,15 @@ kb_hex(int[] xs, string s, int i) {
 ([], "4142", 0):([65, 66])
 ([], "", 0):([])
 
-// A scancode, or -1 when the controller has nothing. Bit 0 of the status port
-// says whether the output buffer has a byte in it; reading the data port when
-// it does not returns the last byte again, which looks exactly like a key
-// repeating forever.
-kb_scan() {
+// A byte from a status and data port pair, or -1 when the status port says
+// nothing is waiting: the keyboard's controller (0x64, 0x60) and the receive
+// half of COM1's 16550 (0x3fd, 0x3f8). Bit 0 of the status port says whether a
+// byte is waiting; reading the data port when none is returns the last byte
+// again, which looks exactly like a key repeating forever.
+poll_byte(int poll_stat, int poll_data) {
   int sc = 0 - 1;
-  if((in8(0x64) & 1) == 1) {
-    sc = in8(0x60);
+  if((in8(poll_stat) & 1) == 1) {
+    sc = in8(poll_data);
   }
 } return int sc;
 

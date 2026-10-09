@@ -9,7 +9,7 @@ trap_name(word vec) {
 trap_skip(string s, int at, word vec) {
   int i = 0;
   while(i < vec) {
-    at = bar_at(s, at) + 1;
+    at = run_end(s, at, 124) + 1;
     i = i + 1;
   }
 } return int at;

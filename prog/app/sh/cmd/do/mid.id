@@ -26,9 +26,9 @@ sh_do3(string name, string t) {
 
 sh_do4(string name, string t) {
   if(name == "mkdir") {
-    sh_mkdir(t);
+    fs_make(t, 1);
   } else if(name == "touch") {
-    sh_touch(t);
+    fs_make(t, 0);
   } else {
     sh_do5(name, t);
   }

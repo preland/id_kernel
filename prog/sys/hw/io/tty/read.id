@@ -7,16 +7,7 @@
 tty_getc() {
   int ch = kb_poll();
   if(ch < 0) {
-    ch = com1_poll();
-  }
-} return int ch;
-
-// The receive half of the same 16550 the console writes to. Bit 0 of the line
-// status register at 0x3fd says a byte is waiting.
-com1_poll() {
-  int ch = 0 - 1;
-  if((in8(0x3fd) & 1) == 1) {
-    ch = in8(0x3f8);
+    ch = poll_byte(0x3fd, 0x3f8);
   }
 } return int ch;
 
