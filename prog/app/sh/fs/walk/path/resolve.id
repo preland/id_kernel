@@ -5,7 +5,7 @@
 // a relative one.
 fs_path(string s) {
   int at = fs_here();
-  if(charat(s, 0) == 47) {
+  if(character_code_at(s, 0) == 47) {
     at = 0;
   }
   int ret_i = fs_rel(at, s, 0);

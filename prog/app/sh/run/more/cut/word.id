@@ -11,7 +11,7 @@ given sh_buf_init ([79, 75], (import sh_buf)):() then sh_buf_byte(0):(79)
 
 // Past any run of spaces, so that `echo   hi` says `hi` and not `  hi`.
 sh_skip(string s, int at) {
-  while(charat(s, at) == 32) {
+  while(character_code_at(s, at) == 32) {
     at = at + 1;
   }
 } return int at;

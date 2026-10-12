@@ -21,7 +21,7 @@ given con_st_test(1, 30) ():() then calls con_scroll:[1]
 con_str(string s) {
   int i = 0;
   while(i < len(s)) {
-    int charat_v = charat(s, i);
+    int charat_v = character_code_at(s, i);
     con_ch(charat_v);
     i = i + 1;
   }

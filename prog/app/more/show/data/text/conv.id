@@ -10,7 +10,7 @@ show_str2_conv(string s) {
 ("xyz123"):() then prints:("str: at=120 int=-123 mem=xyz\n")
 
 conv_at_int(string s) {
-  int charat_v = charat(s, 0);
+  int charat_v = character_code_at(s, 0);
   int to_int_v = to_int("-123");
   string ret_s = "at=" + charat_v + " int=" + to_int_v;
 } return string ret_s;

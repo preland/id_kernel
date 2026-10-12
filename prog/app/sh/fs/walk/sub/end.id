@@ -3,7 +3,7 @@
 // `charat` returns -1 past the end rather than trapping, which is what lets a
 // scanner stop without measuring first (docs/SPEC.md 4).
 run_end(string s, int i, int stop) {
-  while(charat(s, i) != stop && charat(s, i) != 0 - 1) {
+  while(character_code_at(s, i) != stop && character_code_at(s, i) != 0 - 1) {
     i = i + 1;
   }
 } return int i;

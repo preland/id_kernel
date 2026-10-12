@@ -26,8 +26,8 @@ given boot_gfx ("4142", 0):() then calls font_byte:[2]
 given boot_gfx ("", 0):() then calls font_byte:[0]
 
 font_byte(string s, int i) {
-  int charat_v = charat(s, i);
-  int charat_v2 = charat(s, i + 1);
+  int charat_v = character_code_at(s, i);
+  int charat_v2 = character_code_at(s, i + 1);
   int ret_i = font_nib(charat_v) * 16 + font_nib(charat_v2);
 } return int ret_i;
 ("41", 0):(65)
