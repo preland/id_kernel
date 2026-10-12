@@ -1,6 +1,6 @@
 // Where the run starting at `i` ends: the next `stop` character (a slash in a
 // path, a space in a command, a bar in a name table), or the end of the string.
-// `charat` returns -1 past the end rather than trapping, which is what lets a
+// `character_code_at` returns -1 past the end rather than trapping, which is what lets a
 // scanner stop without measuring first (docs/SPEC.md 4).
 run_end(string s, int i, int stop) {
   while(character_code_at(s, i) != stop && character_code_at(s, i) != 0 - 1) {
