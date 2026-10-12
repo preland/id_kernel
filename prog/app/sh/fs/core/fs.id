@@ -23,15 +23,15 @@ fs_init() {
   fs_init2();
 } return void;
 ():() then fs_here:(0)
-():() then calls fs_seed:[1]
+():() then calls fs_seed:[1] then calls fs_new:(0, 1, "", "")
 
 fs_init2() {
   export int[] fs_up = [];
   export int[] fs_dir = [];
   fs_init3();
 } return void;
-given fs_init ():() then calls fs_init3:[1]
-given fs_init ():() then calls fs_seed:[1]
+given fs_init ():() then calls fs_init3:[1] then calls fs_new:(0, 1, "bin", "")
+given fs_init ():() then calls fs_seed:[1] then calls fs_new:(0, 1, "doc", "")
 
 // fs_cwd: The working directory. It is a one-cell list rather than a number because an
 // exported scalar may only be assigned by the function that declared it, and
@@ -40,5 +40,5 @@ fs_init3() {
   export int[] fs_cwd = [];
   fs_seed();
 } return void;
-given fs_init ():() then calls fs_seed:[1]
+given fs_init ():() then calls fs_seed:[1] then calls fs_new:(0, 1, "bin", "")
 given fs_init ():() then fs_here:(0)

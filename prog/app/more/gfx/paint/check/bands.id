@@ -5,7 +5,7 @@ gfx_check_bands(word w) {
   print("fb: bands " + bands_s);
 } return void;
 given fb_test_setup(1228800, 640, 480) (30):() then prints:("fb: bands 0x0000000000000000 0x0000000000000000 0x0000000000000000\n")
-given fb_test_setup(1228800, 640, 480) (30):() then eprints:("")
+given fb_test_setup(1228800, 640, 480) given fb_px(10, 240, 0x00112233) given fb_px(20, 240, 0x00445566) (30):() then prints:("fb: bands 0x0000000000112233 0x0000000000000000 0x0000000000445566\n") then eprints:("")
 
 gfx_bands_str(word w) {
   string pair_s = hex_pair(10, 240, w / 2, 240);

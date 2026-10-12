@@ -22,4 +22,4 @@ fb_test_mark() {
   fb_px(0, 0, 0x11223344);
 } return void;
 ():() then fb_peek0:(0x11223344)
-():() then calls fb_px:[1]
+():() then calls fb_px:[1] then calls fb_px:(0, 0, 0x11223344)

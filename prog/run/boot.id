@@ -5,6 +5,8 @@ boot_gfx() {
   font_init();
   boot_in();
 } return void;
+():() then (import kb_lo)[2]:(49) then (import font_px)[531]:(56)
+():() then (import kb_hi)[2]:(33) then (import con_st)[1]:(0)
 ():() then prints:("")
 ():() then eprints:("")
 
@@ -12,5 +14,7 @@ boot_in() {
   con_init();
   kb_init();
 } return void;
+():() then (import kb_lo)[2]:(49) then (import kb_hi)[2]:(33)
+():() then (import kb_lo)[3]:(50) then (import kb_hi)[3]:(64) then (import con_st)[0]:(0)
 ():() then prints:("")
 ():() then eprints:("")

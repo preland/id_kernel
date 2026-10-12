@@ -46,5 +46,5 @@ fs_put(string name, string t) {
     sset((import fs_data), at, t);
   }
 } return void;
-given fs_init ("README", "new contents"):() then calls sset:[1]
-given fs_init ("newfile.txt", "abc"):() then calls fs_make2:[1]
+given fs_init ("README", "new contents"):() then calls sset:[1] then (import fs_data)[1]:("new contents")
+given fs_init ("newfile.txt", "abc"):() then calls fs_make2:[1] then calls fs_make2:("newfile.txt", "abc")

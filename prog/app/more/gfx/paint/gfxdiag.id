@@ -9,6 +9,7 @@ gfx_diag(word w) {
   }
 } return void;
 given fb_test_setup(1228800, 640, 480) (3):() then calls gfx_dot:(0) then calls gfx_dot:(1) then calls gfx_dot:(2)
+given fb_test_setup(1228800, 640, 480) (5):() then calls gfx_dot:(0) then calls gfx_dot:(4)
 given boot_gfx (5):() then calls gfx_dot:[0]
 
 gfx_dot(word x) {

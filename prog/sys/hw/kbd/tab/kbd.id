@@ -24,7 +24,8 @@ kb_tab_init() {
   export int[] kb_hi = [];
   kb_fill();
 } return void;
-():() then calls kb_fill:[1]
+():() then calls kb_fill:[1] then (import kb_lo)[2]:(49)
+():() then (import kb_hi)[2]:(33) then (import kb_lo)[1]:(27)
 ():() then prints:("")
 
 kb_fill() {
@@ -32,5 +33,5 @@ kb_fill() {
   kb_hex((import kb_lo), kb_low_v, 0);
   kb_fill_hi();
 } return void;
-given kb_tab_init ():() then calls kb_hex:[2] then calls kb_fill_hi:[1]
-given boot_in ():() then calls kb_hex:[2] then calls kb_fill_hi:[1]
+given kb_tab_init ():() then calls kb_hex:[2] then calls kb_fill_hi:[1] then (import kb_lo)[130]:(49) then (import kb_hi)[130]:(33)
+given boot_in ():() then calls kb_hex:[2] then calls kb_fill_hi:[1] then (import kb_lo)[131]:(50) then (import kb_hi)[131]:(64)

@@ -4,9 +4,10 @@ fb_zero() {
   push((import fb_st), 0);
   push((import fb_st), 0);
 } return void;
-given boot_gfx ():() then prints:("")
+given boot_gfx ():() then (import fb_st)[3]:(0) then (import fb_st)[5]:(0)
 given boot_gfx ():() then (import fb_st)[1]:(0)
 given boot_gfx ():() then (import fb_st)[2]:(0)
+given boot_gfx ():() then prints:("")
 given boot_gfx ():() then eprints:("")
 
 fb_note(word a, word w, word h) {

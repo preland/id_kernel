@@ -17,7 +17,7 @@ show_shift() {
   show_shift2();
 } return void;
 ():() then prints:("shift: 1024 -4 0 0\nshift: -1 0 1 0\n")
-():() then eprints:("")
+():() then prints:("shift: 1024 -4 0 0\nshift: -1 0 1 0\n") then eprints:("")
 
 show_shift2() {
   word ult_v = ult(3, 0 - 1);
@@ -25,4 +25,4 @@ show_shift2() {
   print("shift: " + ((0 - 1) >> 70) + " " + (1 >> 70) + " " + ult_v + " " + ult_v2);
 } return void;
 ():() then prints:("shift: -1 0 1 0\n")
-():() then eprints:("")
+():() then prints:("shift: -1 0 1 0\n") then eprints:("")

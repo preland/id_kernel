@@ -15,4 +15,4 @@ store_line2(word a) {
   print("store: 16=" + peek16_v + " 8=" + peek8_v);
 } return void;
 given show_store_fixture ((import store_a)):() then prints:("store: 16=51966 8=90\n")
-given show_store_fixture ((import store_a)):() then eprints:("")
+given show_store_fixture ((import store_a)):() then prints:("store: 16=51966 8=90\n") then eprints:("")

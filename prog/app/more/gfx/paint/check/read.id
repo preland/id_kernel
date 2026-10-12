@@ -10,7 +10,7 @@ gfx_check(word w) {
   gfx_check_diag();
 } return void;
 given fb_test_setup(1228800, 640, 480) (30):() then prints:("fb: bands 0x0000000000000000 0x0000000000000000 0x0000000000000000\nfb: diag 0x0000000000000000 off 0x0000000000000000\n")
-given fb_test_setup(1228800, 640, 480) (30):() then eprints:("")
+given fb_test_setup(1228800, 640, 480) given fb_px(10, 240, 0x00cc4422) given fb_px(100, 100, 0x00ffffff) (30):() then prints:("fb: bands 0x0000000000cc4422 0x0000000000000000 0x0000000000000000\nfb: diag 0x0000000000ffffff off 0x0000000000000000\n") then eprints:("")
 
 fb_rd(word x, word y) {
   word fb_base_v = (import fb_st)[(import fb_base)];

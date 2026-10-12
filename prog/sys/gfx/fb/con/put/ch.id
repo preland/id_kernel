@@ -8,7 +8,7 @@ con_ch(int ch) {
     con_draw(ch);
   }
 } return void;
-given boot_gfx (10):() then calls con_nl:[1]
+given boot_gfx (10):() then calls con_nl:[1] then (import con_st)[1]:(1)
 given boot_gfx (65):() then calls con_draw:(65)
 
 con_draw(int ch) {
@@ -24,5 +24,6 @@ con_wrap() {
     con_nl();
   }
 } return void;
+given con_st_test(0, 80) ():() then calls con_nl:() then calls con_nl:[1]
+given con_st_test(0, 95) ():() then calls con_nl:[1] then calls con_nl_row:()
 given boot_gfx ():() then calls con_nl:[0]
-given con_st_test(0, 80) ():() then calls con_nl:[1]

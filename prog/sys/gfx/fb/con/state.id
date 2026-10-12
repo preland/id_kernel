@@ -21,5 +21,7 @@ con_zero() {
   push((import con_st), 0);
   push((import con_st), 0);
 } return void;
+given boot_gfx ():() then (import con_st)[2]:(0)
+given boot_gfx ():() then (import con_st)[3]:(0)
 given boot_gfx ():() then prints:("")
 given boot_gfx ():() then eprints:("")

@@ -12,6 +12,8 @@ sh_erase() {
     sh_wipe(x);
   }
 } return void;
+given con_st_test(0, 5) ():() then calls sh_wipe:(5)
+given con_st_test(0, 2) ():() then calls sh_wipe:(2)
 given boot_gfx ():() then calls sh_wipe:[0]
 given boot_gfx ():() then prints:("")
 

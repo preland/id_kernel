@@ -5,7 +5,7 @@ gfx_check_diag() {
   print("fb: diag " + diag_s);
 } return void;
 given fb_test_setup(1228800, 640, 480) ():() then prints:("fb: diag 0x0000000000000000 off 0x0000000000000000\n")
-given fb_test_setup(1228800, 640, 480) ():() then eprints:("")
+given fb_test_setup(1228800, 640, 480) given fb_px(100, 100, 0x00ffffff) given fb_px(100, 300, 0x00123456) ():() then prints:("fb: diag 0x0000000000ffffff off 0x0000000000123456\n") then eprints:("")
 
 gfx_diag_str() {
   string h4 = read_hex(100, 100);

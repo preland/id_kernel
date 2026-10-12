@@ -9,6 +9,7 @@ gfx_row(word w, word y) {
   }
 } return void;
 given boot_gfx (3, 7):() then calls fb_px:(0, 7, 0x00cc4422) then calls fb_px:(1, 7, 0x0022cc44) then calls fb_px:(2, 7, 0x004422cc)
+given boot_gfx (6, 1):() then calls fb_px:(0, 1, 0x00cc4422) then calls fb_px:(3, 1, 0x0022cc44) then calls fb_px:(5, 1, 0x004422cc)
 given boot_gfx (0, 0):() then calls fb_px:[0]
 
 gfx_cell(word x, word y, word w) {

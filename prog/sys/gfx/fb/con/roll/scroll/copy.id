@@ -4,8 +4,9 @@ con_scroll_tail() {
   word fb_h_v = (import fb_st)[(import fb_h)];
   con_clear(fb_h_v - 16);
 } return void;
-given boot_gfx ():() then calls con_clear:[1]
 given fb_test_setup(4096, 8, 20) ():() then calls con_clear:(4)
+given fb_test_setup(4096, 8, 40) ():() then calls con_clear:(24)
+given boot_gfx ():() then calls con_clear:[1]
 
 con_copy_px(word x, word y) {
   word peek32_v = con_copy_read(x, y);

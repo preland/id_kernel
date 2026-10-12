@@ -13,7 +13,7 @@ sh_rm(string t) {
     lset((import fs_up), at, 0 - 1);
   }
 } return void;
-given fs_init given boot_gfx ("README"):() then calls con_line:[0]
+given fs_init given boot_gfx ("README"):() then calls con_line:[0] then (import fs_up)[1]:(-1)
 given fs_init given boot_gfx ("nosuch"):() then prints:("rm: no such file: nosuch\n")
 
 // `halt`. The line is written before the machine stops, because after it there

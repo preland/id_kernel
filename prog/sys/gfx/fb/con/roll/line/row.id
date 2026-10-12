@@ -5,5 +5,5 @@ con_nl_row() {
   wset((import con_st), 1, con_at_v + 1);
   con_roll();
 } return void;
-given boot_gfx ():() then calls con_roll:[1]
-given con_st_test(1, 30) ():() then calls con_roll:[1]
+given boot_gfx ():() then calls con_roll:[1] then (import con_st)[1]:(1)
+given con_st_test(1, 30) ():() then calls con_roll:[1] then (import con_st)[1]:(29)

@@ -8,7 +8,7 @@ show_udiv() {
   show_udiv2(udiv_v, umod_v);
 } return void;
 ():() then prints:("udiv: 6148914691236517205 umod=0 ult=0\n")
-():() then eprints:("")
+():() then calls show_udiv2:(6148914691236517205, 0) then eprints:("")
 
 show_udiv2(word quot_all_ones, word rem_all_ones) {
   word ult_v = ult(0 - 1, 3);

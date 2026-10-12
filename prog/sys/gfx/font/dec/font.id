@@ -22,7 +22,8 @@ font_load(string s, int i) {
     i = i + 2;
   }
 } return void;
-given boot_gfx ("4142", 0):() then calls font_byte:[2]
+given boot_gfx ("4142", 0):() then calls font_byte:[2] then (import font_px)[1520]:(65) then (import font_px)[1521]:(66)
+given boot_gfx ("0a0b", 2):() then calls font_byte:[1] then (import font_px)[1520]:(11)
 given boot_gfx ("", 0):() then calls font_byte:[0]
 
 font_byte(string s, int i) {

@@ -15,6 +15,7 @@ sh_back(int[] xs) {
   }
 } return void;
 given boot_gfx ([65]):([])
+given boot_gfx ([65, 66]):([65])
 given boot_gfx ([]):([])
 
 // The buffer and the screen have to lose the character together; either one

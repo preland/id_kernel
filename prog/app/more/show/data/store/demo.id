@@ -13,7 +13,7 @@ show_store() {
   store_line(a);
 } return void;
 ():() then prints:("store: 64=1234605616436508552 32=287454020\nstore: 16=51966 8=90\n")
-():() then eprints:("")
+():() then calls fill_store:[1] then prints:("store: 64=1234605616436508552 32=287454020\nstore: 16=51966 8=90\n") then eprints:("")
 
 fill_store(word a) {
   poke64(a, 0x1122334455667788);
@@ -29,4 +29,4 @@ store_line(word a) {
   store_report1(a, peek64_v, peek32_v);
 } return void;
 given show_store_fixture ((import store_a)):() then prints:("store: 64=1234605616436508552 32=287454020\nstore: 16=51966 8=90\n")
-given show_store_fixture ((import store_a)):() then eprints:("")
+given show_store_fixture ((import store_a)):() then calls store_report1:((import store_a), 1234605616436508552, 287454020) then eprints:("")

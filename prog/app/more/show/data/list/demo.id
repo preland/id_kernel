@@ -10,8 +10,8 @@ show_list() {
   fill(xs);
   list_line(xs);
 } return void;
-():() then calls fill:[1] then calls list_line:[1]
-():() then eprints:("")
+():() then calls fill:[1] then calls list_line:[1] then prints:("list: len=6 [0]=10 [1]=99 [5]=60\nlist: pop=60 len=5\n")
+():() then prints:("list: len=6 [0]=10 [1]=99 [5]=60\nlist: pop=60 len=5\n") then eprints:("")
 
 fill(int[] xs) {
   int i = 0;

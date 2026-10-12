@@ -17,8 +17,9 @@ gfx_paint(word w) {
     gfx_check(w);
   }
 } return void;
-given boot_gfx (0):() then calls gfx_bands:[0] then calls gfx_diag:[0] then calls gfx_check:[0]
+given fb_test_setup(1228800, 640, 480) (7):() then calls gfx_bands:(7) then calls gfx_diag:(7) then calls gfx_check:(7)
 given fb_test_setup(1228800, 640, 480) (5):() then calls gfx_bands:(5) then calls gfx_diag:(5) then calls gfx_check:(5)
+given boot_gfx (0):() then calls gfx_bands:[0] then calls gfx_diag:[0] then calls gfx_check:[0]
 
 gfx_bands(word w) {
   word y = 0;
@@ -27,5 +28,6 @@ gfx_bands(word w) {
     y = y + 1;
   }
 } return void;
+given fb_test_setup(1228800, 640, 480) (7):() then calls gfx_row:(7, 0) then calls gfx_row:(7, 479)
+given fb_test_setup(1228800, 640, 480) (5):() then calls gfx_row:[480] then calls gfx_row:(5, 0) then calls gfx_row:(5, 479)
 given boot_gfx (5):() then calls gfx_row:[0]
-given fb_test_setup(1228800, 640, 480) (5):() then calls gfx_row:[480]

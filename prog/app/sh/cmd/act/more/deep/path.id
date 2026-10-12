@@ -6,7 +6,7 @@ sh_pwd() {
   con_line(fs_pwd_v);
 } return void;
 given fs_init given boot_gfx ():() then prints:("/\n")
-given fs_init given boot_gfx ():() then calls con_line:[1]
+given fs_init given boot_gfx ():() then calls con_line:[1] then calls con_line:("/")
 
 // `cat`. A directory has an empty contents string, so `cat` of one prints a
 // blank line rather than complaining; the node lists have no way to say "is a
