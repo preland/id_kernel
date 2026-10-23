@@ -3,9 +3,9 @@
 // rather than the hardware VBE never answers in a hosted case, of the given
 // size, so that a con_scroll's 16-row copy has somewhere to land (the tests
 // use 8 by 20, and 640 by 480 for the gfx checks).
-fb_test_setup(word bytes, word w, word h) {
+fb_test_setup(word region_size, word w, word h) {
   boot_gfx();
-  word base = alloc(bytes);
+  word base = alloc(region_size);
   fb_note(base, w, h);
 } return void;
 (4096, 8, 20):() then (import fb_st)[1]:(8)
