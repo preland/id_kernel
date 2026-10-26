@@ -89,3 +89,23 @@ isr_table:
     .quad isr8,  isr9,  isr10, isr11, isr12, isr13, isr14, isr15
     .quad isr16, isr17, isr18, isr19, isr20, isr21, isr22, isr23
     .quad isr24, isr25, isr26, isr27, isr28, isr29, isr30, isr31
+
+/* id_list_lit(n, cells...) is a C varargs call, which `id` cannot declare:
+ * spill the register cells beside the stack ones as one array and hand it to
+ * the runtime's list_lit_cells. */
+.text
+.global id_list_lit
+id_list_lit:
+    popq %r11
+    pushq %r9
+    pushq %r8
+    pushq %rcx
+    pushq %rdx
+    pushq %rsi
+    pushq %r11
+    movl %edi, %edi
+    leaq 8(%rsp), %rsi
+    call id_list_lit_cells
+    popq %r11
+    addq $40, %rsp
+    jmpq *%r11
