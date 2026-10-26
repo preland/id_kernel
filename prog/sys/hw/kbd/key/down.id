@@ -2,7 +2,7 @@
 kb_down(int sc) {
   int ch = 0 - 1;
   if(kb_shift(sc) == 1) {
-    lset((import kb_st), 0, 1);
+    integer_list_set((import kb_st), 0, 1);
   } else {
     ch = kb_look(sc);
   }

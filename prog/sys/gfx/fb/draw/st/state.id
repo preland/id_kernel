@@ -11,9 +11,9 @@ given boot_gfx ():() then prints:("")
 given boot_gfx ():() then eprints:("")
 
 fb_note(word a, word w, word h) {
-  wset((import fb_st), 0, a);
-  wset((import fb_st), 1, w);
-  wset((import fb_st), 2, h);
+  word_list_set((import fb_st), 0, a);
+  word_list_set((import fb_st), 1, w);
+  word_list_set((import fb_st), 2, h);
 } return void;
 given boot_gfx (12345, 8, 20):() then (import fb_st)[0]:(12345) then (import fb_st)[1]:(8) then (import fb_st)[2]:(20)
 given boot_gfx (99999, 100, 200):() then (import fb_st)[1]:(100) then (import fb_st)[2]:(200)

@@ -2,7 +2,7 @@
 // its own budget zeroing the column.
 con_nl_row() {
   word con_at_v = (import con_st)[1];
-  wset((import con_st), 1, con_at_v + 1);
+  word_list_set((import con_st), 1, con_at_v + 1);
   con_roll();
 } return void;
 given boot_gfx ():() then calls con_roll:[1] then (import con_st)[1]:(1)

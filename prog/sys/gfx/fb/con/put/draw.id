@@ -4,7 +4,7 @@
 // between the two moves the cursor.
 con_draw_put(int ch, word put_col, word put_row) {
   font_put(ch, put_col * 8, put_row * 16, 0x00d0d0d0, 0x00101018);
-  wset((import con_st), 0, put_col + 1);
+  word_list_set((import con_st), 0, put_col + 1);
   con_wrap();
 } return void;
 given boot_gfx (65, 0, 0):() then calls font_put:(65, 0, 0, 0x00d0d0d0, 0x00101018) then calls con_wrap:[1]
@@ -16,7 +16,7 @@ given boot_gfx (66, 3, 2):() then calls font_put:(66, 24, 32, 0x00d0d0d0, 0x0010
 // and neither can be a 'given'.
 con_st_test(int slot, word val) {
   boot_gfx();
-  wset((import con_st), slot, val);
+  word_list_set((import con_st), slot, val);
 } return void;
 (1, 30):() then (import con_st)[1]:(30)
 (0, 80):() then (import con_st)[0]:(80)

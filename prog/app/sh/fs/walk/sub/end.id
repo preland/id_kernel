@@ -24,7 +24,7 @@ given fs_init ():(0)
 given fs_init ():(0) then calls fs_set:[0]
 
 fs_set(int at) {
-  lset((import fs_cwd), 0, at);
+  integer_list_set((import fs_cwd), 0, at);
 } return void;
 given fs_init (2):() then fs_here:(2)
 given fs_init (5):() then fs_here:(5)

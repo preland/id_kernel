@@ -1,6 +1,6 @@
 
 con_nl() {
-  wset((import con_st), 0, 0);
+  word_list_set((import con_st), 0, 0);
   con_nl_row();
 } return void;
 given boot_gfx ():() then calls con_nl_row:[1] then (import con_st)[1]:(1)
@@ -11,7 +11,7 @@ given con_st_test(0, 80) ():() then calls con_nl_row:[1] then (import con_st)[0]
 // scroll rather than run off the screen.
 con_roll() {
   if((import con_st)[1] >= 30) {
-    wset((import con_st), 1, 29);
+    word_list_set((import con_st), 1, 29);
     con_scroll();
   }
 } return void;

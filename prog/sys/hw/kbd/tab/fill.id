@@ -11,7 +11,7 @@ given boot_gfx ():() then calls kb_hex:[1] then (import kb_hi)[131]:(64)
 // kb_down sets kb_st's shift flag, and it takes the scancode as a parameter.
 kb_shift_test_setup() {
   boot_in();
-  lset((import kb_st), 0, 1);
+  integer_list_set((import kb_st), 0, 1);
 } return void;
 ():() then (import kb_st)[0]:(1)
 ():() then (import kb_lo)[2]:(49) then (import kb_hi)[3]:(64)

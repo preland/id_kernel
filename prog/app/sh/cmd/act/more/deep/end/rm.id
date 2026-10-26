@@ -10,7 +10,7 @@ sh_rm(string t) {
   if(at <= 0) {
     con_line("rm: no such file: " + t);
   } else {
-    lset((import fs_up), at, 0 - 1);
+    integer_list_set((import fs_up), at, 0 - 1);
   }
 } return void;
 given fs_init given boot_gfx ("README"):() then calls con_line:[0] then (import fs_up)[1]:(-1)
