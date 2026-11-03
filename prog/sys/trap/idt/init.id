@@ -18,6 +18,8 @@ idt_init() {
   idt_fill(a, 0);
   word ret_w = idt_load(a);
 } return word ret_w;
+():() then traps:("out of range")
+():() then traps:("address")
 
 idt_fill(word a, int i) {
   while(i < 32) {
@@ -26,6 +28,8 @@ idt_fill(word a, int i) {
     i = i + 1;
   }
 } return void;
+(0, 32):() then calls idt_gate:[0]
+(0, 0):() then traps:("out of range")
 
 // Present, ring 0, 64-bit interrupt gate (0x8E), through the code segment the
 // boot stub's GDT put at offset 8 -- which is the selector the far jump into

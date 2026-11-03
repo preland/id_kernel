@@ -8,6 +8,8 @@ pci_at(word d, word a) {
     a = d;
   }
 } return word a;
+(3, 0):(0)
+(3, 5):(5) then calls pci_read:(0, 3, 0, 8)
 
 // Base address register zero, with the low four bits masked off: they are
 // flags saying how the region is decoded, not part of the address. On this
@@ -15,3 +17,5 @@ pci_at(word d, word a) {
 pci_bar0(word d) {
   word ret_w = pci_read(0, d, 0, 0x10) & 0xfffffff0;
 } return word ret_w;
+(0):(0xcf0)
+(7):(0xcf0) then calls pci_read:(0, 7, 0, 16)

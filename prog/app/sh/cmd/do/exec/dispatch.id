@@ -20,6 +20,8 @@ sh_exec(string s) {
   string cut_v = cut(s, 0, at);
   sh_exec_body(s, at, cut_v);
 } return void;
+given fs_init given boot_gfx ("echo hi"):() then prints:("hi\n")
+given fs_init given boot_gfx (""):() then calls sh_do1:[0]
 
 // An empty line is not an unknown command. Pressing Enter at a prompt is the
 // commonest thing a person does to a shell and it should say nothing at all.
@@ -28,6 +30,8 @@ sh_pick(string name, string t) {
     sh_do1(name, t);
   }
 } return void;
+given fs_init given boot_gfx ("", "x"):() then calls sh_do1:[0]
+given fs_init given boot_gfx ("echo", "hi"):() then calls sh_do1:("echo", "hi")
 
 sh_do1(string name, string t) {
   if(name == "help") {
@@ -38,3 +42,5 @@ sh_do1(string name, string t) {
     sh_do2(name, t);
   }
 } return void;
+given fs_init given boot_gfx ("help", ""):() then calls sh_help:[1]
+given fs_init given boot_gfx ("ls", "/"):() then calls sh_ls:("/")

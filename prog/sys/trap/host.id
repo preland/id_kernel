@@ -1,0 +1,17 @@
+// Host-triple bodies for the three interrupt-table leaves, so the functions
+// that reach them can run their cases in the hosted harness (docs/KERNEL.md,
+// "How a build differs from a hosted one"). isr_base answers 0: peek64 refuses an
+// address no alloc handed out, so idt_read traps here and its cases say so.
+// What the real instructions do is checked by idc/tests/kernel.sh, which boots the image.
+
+asm "x86_64-unknown-linux-gnu" isr_base() {
+  "xorq %[ret], %[ret]"
+} return word ret;
+
+asm "x86_64-unknown-linux-gnu" lidt_load(word a) {
+  "xorq %[ret], %[ret]"
+} return word ret;
+
+asm "x86_64-unknown-linux-gnu" sti_on() {
+  "xorq %[ret], %[ret]"
+} return word ret;

@@ -4,3 +4,5 @@ sh_exec_body(string s, int at, string exec_name) {
   string cut_v2 = sh_tail(s, at);
   sh_pick(exec_name, cut_v2);
 } return void;
+given fs_init given boot_gfx ("echo hi", 4, "echo"):() then prints:("hi\n")
+given fs_init given boot_gfx ("x", 1, ""):() then calls sh_do1:[0]

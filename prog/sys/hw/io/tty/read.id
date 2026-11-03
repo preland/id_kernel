@@ -10,6 +10,8 @@ tty_getc() {
     ch = poll_byte(0x3fd, 0x3f8);
   }
 } return int ch;
+():(1016)
+():(1016) then calls kb_poll:[1]
 
 // Blocking: halt until a key arrives rather than spinning on the ports, so an
 // idle shell costs nothing.
@@ -19,3 +21,5 @@ tty_wait() {
     ch = tty_getc();
   }
 } return int ch;
+():(1016)
+():(1016) then calls tty_getc:[1]

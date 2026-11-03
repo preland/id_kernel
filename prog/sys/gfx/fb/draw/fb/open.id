@@ -28,6 +28,8 @@ fb_open(word w, word h) {
   fb_start(ok, w, h);
   word ret_w = (import fb_st)[(import fb_w)];
 } return word ret_w;
+given fb_test_setup(4096, 8, 20) (640, 480):(8)
+given fb_test_setup(4096, 9, 21) (1, 1):(9) then calls vbe_set:[0]
 
 fb_start(int ok, word w, word h) {
   if(ok == 1) {
@@ -35,3 +37,5 @@ fb_start(int ok, word w, word h) {
     fb_start_note(w, h);
   }
 } return void;
+(0, 640, 480):() then calls vbe_set:[0]
+given boot_gfx (1, 640, 480):() then calls vbe_set:(640, 480) then calls fb_start_note:(640, 480)

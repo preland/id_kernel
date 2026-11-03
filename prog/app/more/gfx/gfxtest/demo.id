@@ -9,6 +9,8 @@ gfx_demo() {
   gfx_demo_report(w);
   gfx_paint(w);
 } return void;
+given fb_test_setup(1228800, 640, 480) ():() then calls gfx_paint:(640)
+given boot_gfx ():() then calls gfx_demo_report:[1]
 
 gfx_paint(word w) {
   if(w > 0) {

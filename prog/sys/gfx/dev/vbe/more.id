@@ -3,6 +3,8 @@ vbe_on() {
   vbe_reg(3, 32);
   vbe_reg(4, 0x41);
 } return void;
+():() then calls vbe_reg:(3, 32) then calls vbe_reg:(4, 0x41)
+():() then calls vbe_reg:[2]
 
 // Whether the adapter answered at all. Index 0 reads back its version, which
 // is 0xb0c0 or above on anything implementing the extension; a machine without
@@ -12,6 +14,8 @@ vbe_ok() {
   out16(0x1ce, 0);
   ok = vbe_read_ok();
 } return int ok;
+():(0)
+():(0) then calls vbe_read_ok:[1]
 
 vbe_ok2(word val) {
   int ok = 0;

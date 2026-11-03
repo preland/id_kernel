@@ -4,8 +4,12 @@ kpanic_report(string fault_name, word vec, word e, word p) {
   print("*** fault: " + fault_name + " (vector " + vec + ", error " + e + ")");
   panic2(p);
 } return void;
+("page fault", 14, 2, 255):() then prints:("*** fault: page fault (vector 14, error 2)\n*** at 0x00000000000000ff\n*** halted\n")
+("x", 1, 0, 0):() then prints:("*** fault: x (vector 1, error 0)\n*** at 0x0000000000000000\n*** halted\n")
 
 panic3() {
   print("*** halted");
   poweroff();
 } return void;
+():() then prints:("*** halted\n")
+():() then prints:("*** halted\n") then calls panic3:[1]

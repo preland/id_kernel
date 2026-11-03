@@ -5,6 +5,8 @@ idt_read(int i) {
   word isr_base_v = isr_base();
   word ret_w = peek64(isr_base_v + i * 8);
 } return word ret_w;
+(0):() then traps:("out of range")
+(31):() then traps:("out of range")
 
 idt_gate4(word a, word p) {
   word ushr_v2 = ushr(p, 32);

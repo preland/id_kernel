@@ -10,6 +10,8 @@ sh_do2(string name, string t) {
     sh_do3(name, t);
   }
 } return void;
+given fs_init given boot_gfx ("cd", "/"):() then calls sh_cd:("/")
+given fs_init given boot_gfx ("pwd", ""):() then calls sh_pwd:[1]
 
 // `echo` is con_line itself: the argument text arrives with its leading spaces
 // already gone and its internal ones intact, which is as much quoting as this
@@ -23,6 +25,8 @@ sh_do3(string name, string t) {
     sh_do4(name, t);
   }
 } return void;
+given fs_init given boot_gfx ("cat", "README"):() then calls sh_cat:("README")
+given fs_init given boot_gfx ("echo", "hi"):() then calls sh_cat:[0]
 
 sh_do4(string name, string t) {
   if(name == "mkdir") {
@@ -33,3 +37,5 @@ sh_do4(string name, string t) {
     sh_do5(name, t);
   }
 } return void;
+given fs_init given boot_gfx ("mkdir", "d"):() then calls fs_make:("d", 1)
+given fs_init given boot_gfx ("touch", "f"):() then calls fs_make:("f", 0)

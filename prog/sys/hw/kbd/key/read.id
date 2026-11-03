@@ -5,6 +5,8 @@ kb_poll() {
   int ch = 0 - 1;
   ch = kb_step(sc);
 } return int ch;
+():(-1)
+():(-1) then calls poll_byte:(0x64, 0x60)
 
 kb_step(int sc) {
   int ch = 0 - 1;

@@ -9,6 +9,8 @@ sh_do5(string name, string t) {
     sh_do6(name, t);
   }
 } return void;
+given fs_init given boot_gfx ("write", "a b"):() then calls sh_write:("a b")
+given fs_init given boot_gfx ("rm", "nosuch"):() then calls sh_rm:("nosuch")
 
 sh_do6(string name, string t) {
   if(name == "clear") {
@@ -19,6 +21,8 @@ sh_do6(string name, string t) {
     sh_do7(name, t);
   }
 } return void;
+given fs_init given boot_gfx ("clear", ""):() then calls con_blank:[1]
+given fs_init given boot_gfx ("uname", ""):() then calls sh_uname:[1]
 
 sh_do7(string name, string t) {
   if(name == "mem") {
@@ -29,3 +33,5 @@ sh_do7(string name, string t) {
     sh_do8(name, t);
   }
 } return void;
+given fs_init given boot_gfx ("mem", ""):() then calls sh_mem:[1]
+given fs_init given boot_gfx ("halt", ""):() then calls sh_halt:[1]

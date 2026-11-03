@@ -1,0 +1,10 @@
+// Host-triple bodies for poweroff and cpu_halt: neither may act on the machine
+// running the harness, so both just return 0 (docs/KERNEL.md).
+
+asm "x86_64-unknown-linux-gnu" poweroff() {
+  "xorq %[ret], %[ret]"
+} return word ret;
+
+asm "x86_64-unknown-linux-gnu" cpu_halt() {
+  "xorq %[ret], %[ret]"
+} return word ret;

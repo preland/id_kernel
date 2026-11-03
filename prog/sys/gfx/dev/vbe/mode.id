@@ -14,11 +14,15 @@ vbe_reg(word ix, word val) {
   out16(0x1ce, ix);
   out16(0x1cf, val);
 } return void;
+(4, 0):()
+(1, 640):()
 
 vbe_set(word w, word h) {
   vbe_reg(4, 0);
   vbe_dims(w, h);
 } return void;
+(640, 480):() then calls vbe_reg:(4, 0) then calls vbe_dims:(640, 480)
+(800, 600):() then calls vbe_dims:(800, 600)
 
 // Index 1 is width, 2 is height, 3 is bits per pixel; then index 4 turns the
 // mode on, with bit 6 asking for the linear framebuffer rather than the
@@ -28,3 +32,5 @@ vbe_dims(word w, word h) {
   vbe_reg(2, h);
   vbe_on();
 } return void;
+(640, 480):() then calls vbe_reg:(1, 640) then calls vbe_reg:(2, 480)
+(800, 600):() then calls vbe_reg:(2, 600) then calls vbe_on:[1]

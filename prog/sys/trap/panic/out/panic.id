@@ -14,9 +14,13 @@ kpanic(word vec, word e, word p) {
   string trap_name_v = trap_name(vec);
   kpanic_report(trap_name_v, vec, e, p);
 } return void;
+(13, 0, 4096):() then calls kpanic_report:[1]
+(14, 2, 0):() then calls kpanic_report:[1] then calls panic2:[1]
 
 panic2(word p) {
   string hexw_v = hexw(p);
   print("*** at " + hexw_v);
   panic3();
 } return void;
+(0):() then prints:("*** at 0x0000000000000000\n*** halted\n")
+(0xdeadbeef):() then prints:("*** at 0x00000000deadbeef\n*** halted\n")

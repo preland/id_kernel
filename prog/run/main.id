@@ -20,3 +20,5 @@ boot_lines() {
   boot_gfx();
   banner();
 } return void;
+():() then traps:("address")
+():() then traps:("out of range")

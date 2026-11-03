@@ -21,6 +21,9 @@ poll_byte(int poll_stat, int poll_data) {
     sc = in8(poll_data);
   }
 } return int sc;
+(0x64, 0x60):(-1)
+(0x3fd, 0x3f8):(1016)
+(1, 119):(119)
 
 kb_shift(int sc) {
   int ok = 0;

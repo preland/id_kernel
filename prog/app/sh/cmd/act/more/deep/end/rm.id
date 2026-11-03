@@ -22,3 +22,5 @@ sh_halt() {
   con_line("halt: stopping the machine");
   poweroff();
 } return void;
+given fs_init given boot_gfx ():() then prints:("halt: stopping the machine\n")
+given fs_init given boot_gfx ():() then calls con_line:("halt: stopping the machine")

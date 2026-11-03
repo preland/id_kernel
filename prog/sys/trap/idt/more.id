@@ -26,3 +26,5 @@ idt_load(word a) {
   idt_load_fill(p, a);
   word ret_w = lidt_load(p);
 } return word ret_w;
+(0x1000):(0)
+(0x2000):(0) then calls idt_load_fill:[1]

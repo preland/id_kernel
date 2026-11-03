@@ -16,6 +16,8 @@ sh_go(string t, string s) {
   print(t + s);
   sh_exec(s);
 } return void;
+given fs_init given boot_gfx ("$ ", "echo hi"):() then prints:("$ echo hi\nhi\n")
+given fs_init given boot_gfx ("$ ", ""):() then prints:("$ \n")
 
 // The prompt carries the working directory, which is the only thing on screen
 // that says `cd` did anything.

@@ -13,6 +13,8 @@ pci_read(word b, word d, word f, word off) {
   out32(0xcf8, 0x80000000 + b * 0x10000 + d * 0x800 + f * 0x100 + (off & 0xfc));
   word ret_w = in32(0xcfc);
 } return word ret_w;
+(0, 1, 0, 8):(0xcfc)
+(1, 2, 3, 0x15):(0xcfc)
 
 // The first device whose class is `display`, as a packed bus/device/function.
 // Only bus zero and function zero are looked at: the emulated machine this
@@ -23,6 +25,8 @@ pci_find_vga() {
   word d = 0;
   a = pci_scan(d, a);
 } return word a;
+():(0)
+():(0) then calls pci_scan:(0, 0)
 
 pci_scan(word d, word a) {
   while(d < 32) {
@@ -30,3 +34,5 @@ pci_scan(word d, word a) {
     d = d + 1;
   }
 } return word a;
+(32, 7):(7)
+(0, 0):(0) then calls pci_at:[32]

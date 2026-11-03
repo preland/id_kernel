@@ -4,3 +4,5 @@ vbe_read_ok() {
   word in16_v = in16(0x1cf);
   int ok = vbe_ok2(in16_v);
 } return int ok;
+():(0)
+():(0) then calls vbe_ok2:[1]
