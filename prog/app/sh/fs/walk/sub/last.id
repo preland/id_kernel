@@ -25,7 +25,7 @@ fs_bar(string t, int i, int at) {
 // slash is itself a path, and resolving it is the same walk as any other -- so
 // `mkdir ../tmp/x` works for the same reason `cd ../tmp` does.
 fs_par(string t) {
-  int at = fs_here();
+  int at = (import fs_cwd)[0];
   if(fs_last(t) > 0) {
     int fs_last_v = fs_last(t);
     string cut_v = cut(t, 0, fs_last_v);

@@ -22,7 +22,7 @@ fs_init() {
   export string[] fs_data = [];
   fs_init2();
 } return void;
-():() then fs_here:(0)
+():() then (import fs_cwd)[0]:(0)
 ():() then calls fs_seed:[1] then calls fs_new:(0, 1, "", "")
 
 fs_init2() {
@@ -41,4 +41,4 @@ fs_init3() {
   fs_seed();
 } return void;
 given fs_init ():() then calls fs_seed:[1] then calls fs_new:(0, 1, "bin", "")
-given fs_init ():() then fs_here:(0)
+given fs_init ():() then (import fs_cwd)[0]:(0)

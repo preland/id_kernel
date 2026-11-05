@@ -36,5 +36,5 @@ sh_cd2(int at, string t) {
     con_line("cd: not a directory: " + t);
   }
 } return void;
-given fs_init given boot_gfx (2, "bin"):() then fs_here:(2)
+given fs_init given boot_gfx (2, "bin"):() then (import fs_cwd)[0]:(2)
 given fs_init given boot_gfx (1, "README"):() then prints:("cd: not a directory: README\n")

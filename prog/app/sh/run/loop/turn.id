@@ -22,7 +22,7 @@ given fs_init given boot_gfx ("$ ", ""):() then prints:("$ \n")
 // The prompt carries the working directory, which is the only thing on screen
 // that says `cd` did anything.
 sh_prompt() {
-  int fs_here_v = fs_here();
+  int fs_here_v = (import fs_cwd)[0];
   string ret_s = fs_pwd(fs_here_v) + " $ ";
 } return string ret_s;
 given fs_init ():("/ $ ")

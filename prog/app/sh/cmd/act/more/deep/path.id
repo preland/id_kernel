@@ -1,7 +1,7 @@
 // `pwd`. The same text the prompt carries, which is the point: if one of them
 // is wrong they are both wrong, and there is one function that says it.
 sh_pwd() {
-  int fs_here_v = fs_here();
+  int fs_here_v = (import fs_cwd)[0];
   string fs_pwd_v = fs_pwd(fs_here_v);
   con_line(fs_pwd_v);
 } return void;

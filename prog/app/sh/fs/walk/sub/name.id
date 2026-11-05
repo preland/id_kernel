@@ -28,7 +28,7 @@ fs_slash(string s) {
 // A path argument, where an absent one means the working directory. This is
 // what makes `ls` with nothing after it mean `ls .`.
 fs_to(string t) {
-  int at = fs_here();
+  int at = (import fs_cwd)[0];
   if(len(t) > 0) {
     at = fs_path(t);
   }

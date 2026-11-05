@@ -20,5 +20,5 @@ idt_load_fill(word p, word a) {
   poke16(p, 0x0fff);
   poke64(p + 2, a);
 } return void;
-given idt_buf_setup ((import idt_buf_ad), 0xaabbccddeeff0011):() then idt_buf_peek_lo:(0xccddeeff00110fff) then idt_buf_peek_hi:(0xaabb)
-given idt_buf_setup ((import idt_buf_ad), 0):() then idt_buf_peek_lo:(0xfff) then idt_buf_peek_hi:(0)
+given idt_buf_setup ((import idt_buf_ad), 0xaabbccddeeff0011):() then peek64((import idt_buf_ad)):(0xccddeeff00110fff) then idt_buf_peek_hi:(0xaabb)
+given idt_buf_setup ((import idt_buf_ad), 0):() then peek64((import idt_buf_ad)):(0xfff) then idt_buf_peek_hi:(0)

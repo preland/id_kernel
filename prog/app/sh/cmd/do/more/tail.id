@@ -16,13 +16,13 @@ sh_do6(string name, string t) {
   if(name == "clear") {
     con_blank();
   } else if(name == "uname") {
-    sh_uname();
+    con_line("id kernel -- x86_64, no libc, no operating system under it");
   } else {
     sh_do7(name, t);
   }
 } return void;
 given fs_init given boot_gfx ("clear", ""):() then calls con_blank:[1]
-given fs_init given boot_gfx ("uname", ""):() then calls sh_uname:[1]
+given fs_init given boot_gfx ("uname", ""):() then prints:("id kernel -- x86_64, no libc, no operating system under it\n") then calls con_line:[1]
 
 sh_do7(string name, string t) {
   if(name == "mem") {

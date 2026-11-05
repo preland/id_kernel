@@ -20,7 +20,7 @@ fill_store(word a) {
   poke16(a + 8, 0xcafe);
   poke8(a + 10, 90);
 } return void;
-given show_store_fixture ((import store_a)):() then store_read64:(0x1122334455667788)
+given show_store_fixture ((import store_a)):() then peek64((import store_a)):(0x1122334455667788)
 given show_store_fixture ((import store_a)):() then store_read16:(0xcafe)
 
 store_line(word a) {

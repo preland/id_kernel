@@ -4,7 +4,7 @@
 // directory, which is the whole of the difference between an absolute path and
 // a relative one.
 fs_path(string s) {
-  int at = fs_here();
+  int at = (import fs_cwd)[0];
   if(character_code_at(s, 0) == 47) {
     at = 0;
   }

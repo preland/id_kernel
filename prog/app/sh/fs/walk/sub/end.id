@@ -14,17 +14,11 @@ run_end(string s, int i, int stop) {
 ("ab|cd", 0, 124):(2)
 ("abcd", 0, 124):(4)
 
-// The working directory. It is a one-cell list rather than a number because an
+// Sets the working directory, fs_cwd, a one-cell list rather than a number because an
 // exported scalar may only be assigned by the function that declared it, and
 // `cd` is not that function.
-fs_here() {
-  int ret_i = (import fs_cwd)[0];
-} return int ret_i;
-given fs_init ():(0)
-given fs_init ():(0) then calls fs_set:[0]
-
 fs_set(int at) {
   integer_list_set((import fs_cwd), 0, at);
 } return void;
-given fs_init (2):() then fs_here:(2)
-given fs_init (5):() then fs_here:(5)
+given fs_init (2):() then (import fs_cwd)[0]:(2)
+given fs_init (5):() then (import fs_cwd)[0]:(5)
