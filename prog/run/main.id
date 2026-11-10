@@ -11,7 +11,7 @@ main(int argc, string[] argv) {
   boot_lines();
   show_all();
   last_lines();
-} return int 0;
+} never;
 
 
 

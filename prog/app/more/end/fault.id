@@ -15,18 +15,11 @@ try_fault() {
 ():() then traps:("out of range")
 ():() then traps:("5368709120")
 
-// The end of the run. The fault demonstration is last, because the fault
-// handler stops the machine and anything after it would never happen.
+// The end of the run. The boot demonstration ends at a prompt rather than at a
+// spin: `sh_run` is what `hold` was a placeholder for, and it is a never
+// function, so nothing can follow it here and the compiler holds it to that.
 last_lines() {
   gfx_demo();
   con_demo();
-  end_lines();
-} return void;
-
-// The boot demonstration ends at a prompt rather than at a spin: `sh_run` is
-// what `hold` was a placeholder for, and it never returns, so the `poweroff`
-// below it is reached only if that ever stops being true.
-end_lines() {
   sh_run();
-  poweroff();
-} return void;
+} never;
